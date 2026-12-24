@@ -1,0 +1,854 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanjai & Sneha | Launching Our Forever</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            950: '#040912',
+                            900: '#060e1a',
+                            800: '#0a192f',
+                            700: '#112240',
+                        },
+                        gold: {
+                            300: '#fcebb6',
+                            400: '#f5d78e',
+                            500: '#e8c56b',
+                            600: '#c9a043',
+                            700: '#9e7a2b',
+                        },
+                        cream: '#fdf8ec',
+                    },
+                    fontFamily: {
+                        script: ['"Great Vibes"', 'cursive'],
+                        sans: ['"Poppins"', 'sans-serif'],
+                        mono: ['"Fira Code"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Styling & Scrollbar */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background: radial-gradient(circle at top center, #0e2240 0%, #0a192f 40%, #060e1a 100%);
+            color: #fdf8ec;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060e1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #9e7a2b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #e8c56b;
+        }
+
+        /* Gold Shimmer Text */
+        .gold-text {
+            background: linear-gradient(135deg, #fcebb6 0%, #e8c56b 30%, #f5d78e 50%, #c9a043 80%, #fcebb6 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 4s linear infinite;
+        }
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* Gold Glow Shadow */
+        .gold-glow {
+            text-shadow: 0 0 18px rgba(232, 197, 107, 0.45), 0 0 36px rgba(232, 197, 107, 0.2);
+        }
+        .box-gold-glow {
+            box-shadow: 0 0 25px rgba(232, 197, 107, 0.18), inset 0 0 15px rgba(232, 197, 107, 0.08);
+        }
+        .box-gold-glow-strong {
+            box-shadow: 0 0 35px rgba(232, 197, 107, 0.35), inset 0 0 20px rgba(232, 197, 107, 0.15);
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(10, 25, 47, 0.55);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(232, 197, 107, 0.35);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        /* Floating Code Symbols */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-18px) rotate(6deg); }
+        }
+        .float-slow {
+            animation: floatSlow 7s ease-in-out infinite;
+        }
+        .float-slow-delay {
+            animation: floatSlow 9s ease-in-out infinite 2s;
+        }
+        .float-slow-delay-2 {
+            animation: floatSlow 8s ease-in-out infinite 4s;
+        }
+
+        /* Fairy Light Twinkle */
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.4; transform: scale(0.85); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        .fairy-bulb {
+            animation: twinkle 3s ease-in-out infinite;
+            box-shadow: 0 0 12px 4px rgba(245, 215, 142, 0.7), 0 0 24px 8px rgba(232, 197, 107, 0.3);
+        }
+
+        /* Ribbon Banner */
+        .gold-ribbon {
+            background: linear-gradient(90deg, rgba(201,160,67,0) 0%, #e8c56b 12%, #f5d78e 50%, #e8c56b 88%, rgba(201,160,67,0) 100%);
+            color: #060e1a;
+            position: relative;
+        }
+
+        /* Pulse Ring */
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 0.4; }
+            100% { transform: scale(0.95); opacity: 0.8; }
+        }
+        .pulse-ring {
+            animation: pulseRing 3s ease-in-out infinite;
+        }
+
+        /* Fade In Up Animation for Main Content */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Canvas Layers */
+        #bokeh-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 100;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-navy-950">
+
+    <!-- Background Bokeh & Sparkle Canvas -->
+    <canvas id="bokeh-canvas"></canvas>
+
+    <!-- Celebratory Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Floating Faint Code Symbols Background -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-[0.07] font-mono text-gold-300 select-none">
+        <div class="absolute top-[12%] left-[5%] text-4xl sm:text-6xl float-slow">&lt;/&gt;</div>
+        <div class="absolute top-[28%] right-[6%] text-5xl sm:text-7xl float-slow-delay">{ }</div>
+        <div class="absolute top-[55%] left-[4%] text-5xl sm:text-6xl float-slow-delay-2">∞</div>
+        <div class="absolute top-[72%] right-[8%] text-4xl sm:text-6xl float-slow">&lt;/&gt;</div>
+        <div class="absolute bottom-[10%] left-[12%] text-3xl sm:text-5xl float-slow-delay">{ }</div>
+        <div class="absolute bottom-[20%] right-[14%] text-4xl sm:text-5xl float-slow-delay-2">git commit -m "forever"</div>
+    </div>
+
+    <!-- Top Corner Fairy Light Strings -->
+    <div class="fixed top-0 left-0 w-44 sm:w-64 h-24 pointer-events-none z-10 overflow-hidden">
+        <svg viewBox="0 0 240 100" class="w-full h-full opacity-80">
+            <path d="M -10,5 Q 80,65 190,-5" fill="none" stroke="#c9a043" stroke-width="1.2" opacity="0.6"/>
+        </svg>
+        <div class="fairy-bulb w-2.5 h-2.5 rounded-full bg-gold-300 absolute top-[18px] left-[28px]" style="animation-delay: 0.2s;"></div>
+        <div class="fairy-bulb w-3 h-3 rounded-full bg-gold-400 absolute top-[32px] left-[76px]" style="animation-delay: 1.1s;"></div>
+        <div class="fairy-bulb w-2 h-2 rounded-full bg-gold-300 absolute top-[28px] left-[124px]" style="animation-delay: 0.6s;"></div>
+        <div class="fairy-bulb w-2.5 h-2.5 rounded-full bg-gold-400 absolute top-[12px] left-[165px]" style="animation-delay: 1.8s;"></div>
+    </div>
+    <div class="fixed top-0 right-0 w-44 sm:w-64 h-24 pointer-events-none z-10 overflow-hidden transform -scale-x-100">
+        <svg viewBox="0 0 240 100" class="w-full h-full opacity-80">
+            <path d="M -10,5 Q 80,65 190,-5" fill="none" stroke="#c9a043" stroke-width="1.2" opacity="0.6"/>
+        </svg>
+        <div class="fairy-bulb w-2.5 h-2.5 rounded-full bg-gold-300 absolute top-[18px] left-[28px]" style="animation-delay: 0.5s;"></div>
+        <div class="fairy-bulb w-3 h-3 rounded-full bg-gold-400 absolute top-[32px] left-[76px]" style="animation-delay: 1.4s;"></div>
+        <div class="fairy-bulb w-2 h-2 rounded-full bg-gold-300 absolute top-[28px] left-[124px]" style="animation-delay: 0.9s;"></div>
+        <div class="fairy-bulb w-2.5 h-2.5 rounded-full bg-gold-400 absolute top-[12px] left-[165px]" style="animation-delay: 2.1s;"></div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 1. INTERACTIVE OPENING / WELCOME OVERLAY   -->
+    <!-- ========================================== -->
+    <div id="welcome-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-6 bg-navy-950 transition-all duration-700 ease-in-out" style="background: radial-gradient(circle at center, #0e2240 0%, #060e1a 75%, #040912 100%);">
+        <!-- Decorative Rings -->
+        <div class="relative flex items-center justify-center mb-8">
+            <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full border border-gold-500/30 pulse-ring absolute"></div>
+            <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-full border-2 border-gold-400/60 flex items-center justify-center bg-navy-900/70 box-gold-glow-strong">
+                <!-- Glowing Golden Ring & Infinity SVG Emblem -->
+                <svg class="w-16 h-16 sm:w-20 sm:h-20 text-gold-400 drop-shadow-[0_0_12px_rgba(232,197,107,0.65)]" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+                    <!-- Diamond -->
+                    <polygon points="50,12 64,26 50,38 36,26" fill="rgba(252,235,182,0.25)" stroke="#f5d78e" stroke-width="2.5" stroke-linejoin="round"/>
+                    <line x1="36" y1="26" x2="64" y2="26" stroke="#f5d78e" stroke-width="1.5"/>
+                    <!-- Ring -->
+                    <circle cx="50" cy="56" r="22" stroke="#e8c56b" stroke-width="3.5"/>
+                    <!-- Infinity inside/bottom -->
+                    <path d="M 38,56 C 38,50 46,50 50,56 C 54,62 62,62 62,56 C 62,50 54,50 50,56 C 46,62 38,62 38,56 Z" stroke="#fcebb6" stroke-width="2.5" fill="none"/>
+                </svg>
+            </div>
+        </div>
+
+        <p class="font-mono text-xs sm:text-sm tracking-[0.25em] text-gold-400/90 uppercase mb-2">&lt;Engagement_Release v1.0 /&gt;</p>
+        <h1 class="font-script text-5xl sm:text-7xl gold-text gold-glow mb-3 text-center">Sanjai &amp; Sneha</h1>
+        <p class="text-cream/75 text-sm sm:text-base mb-8 text-center max-w-md">
+            You are invited to witness our most important production deployment yet.
+        </p>
+
+        <!-- Launch Trigger Button -->
+        <button id="launch-btn" onclick="launchInvitation()" class="group relative px-8 py-4 rounded-full font-semibold text-navy-950 bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 hover:from-gold-200 hover:to-gold-400 transition-all duration-300 shadow-[0_0_25px_rgba(232,197,107,0.45)] hover:shadow-[0_0_40px_rgba(232,197,107,0.75)] hover:scale-105 active:scale-95 flex items-center gap-3 cursor-pointer">
+            <span class="text-lg">🚀</span>
+            <span class="tracking-wide text-sm sm:text-base font-bold">Launch Invitation</span>
+        </button>
+
+        <!-- Loading Progress Container (Hidden initially) -->
+        <div id="loading-container" class="hidden w-full max-w-xs mt-6 flex-col items-center">
+            <div class="w-full h-2.5 bg-navy-800 rounded-full overflow-hidden border border-gold-500/40 p-0.5">
+                <div id="loading-bar" class="h-full w-0 bg-gradient-to-r from-gold-600 via-gold-400 to-gold-300 rounded-full transition-all duration-300 ease-out"></div>
+            </div>
+            <p id="loading-status" class="font-mono text-xs sm:text-sm text-gold-300 mt-3 text-center tracking-wide">
+                Initializing...
+            </p>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MAIN INVITATION CONTENT                    -->
+    <!-- ========================================== -->
+    <main id="main-content" class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 hidden">
+
+        <!-- 2. HERO SECTION -->
+        <header class="text-center mb-10 sm:mb-14 fade-in-up">
+            <!-- Top Script Header -->
+            <div class="inline-flex flex-col items-center mb-5">
+                <h2 class="font-script text-5xl sm:text-6xl gold-text gold-glow leading-tight">Together Forever</h2>
+                <div class="flex items-center gap-2 mt-1 text-gold-400">
+                    <span class="w-10 h-px bg-gradient-to-r from-transparent to-gold-400"></span>
+                    <span class="text-lg animate-pulse">♥</span>
+                    <span class="w-10 h-px bg-gradient-to-l from-transparent to-gold-400"></span>
+                </div>
+            </div>
+
+            <!-- Glowing Pill Badge -->
+            <div class="flex justify-center">
+                <div class="inline-flex items-center gap-2 sm:gap-3 px-5 sm:px-8 py-2.5 sm:py-3 rounded-full bg-navy-900/80 border border-gold-400/70 box-gold-glow-strong backdrop-blur-md">
+                    <span class="text-lg sm:text-2xl">🚀</span>
+                    <span class="font-mono font-bold text-xs sm:text-base md:text-lg tracking-wider text-gold-300 uppercase">
+                        LAUNCHING OUR FOREVER
+                    </span>
+                    <span class="text-lg sm:text-2xl">💍</span>
+                    <span class="text-lg sm:text-2xl text-gold-300 font-bold">∞</span>
+                    <span class="text-lg sm:text-2xl">🚀</span>
+                </div>
+            </div>
+
+            <!-- Subtle Tech Badge -->
+            <div class="mt-4 flex justify-center items-center gap-3 text-xs font-mono text-gold-400/70">
+                <span class="px-2.5 py-1 rounded bg-navy-800/70 border border-gold-500/20">&lt;/&gt; love.init()</span>
+                <span class="px-2.5 py-1 rounded bg-navy-800/70 border border-gold-500/20">env: pre-wedding</span>
+            </div>
+        </header>
+
+        <!-- 3. INVITATION MESSAGE CARD -->
+        <section class="glass-card rounded-3xl p-6 sm:p-10 md:p-12 text-center mb-10 fade-in-up relative overflow-hidden">
+            <!-- Subtle inner corner accents -->
+            <div class="absolute top-3 left-3 w-6 h-6 border-t-2 border-l-2 border-gold-400/50 rounded-tl-lg"></div>
+            <div class="absolute top-3 right-3 w-6 h-6 border-t-2 border-r-2 border-gold-400/50 rounded-tr-lg"></div>
+            <div class="absolute bottom-3 left-3 w-6 h-6 border-b-2 border-l-2 border-gold-400/50 rounded-bl-lg"></div>
+            <div class="absolute bottom-3 right-3 w-6 h-6 border-b-2 border-r-2 border-gold-400/50 rounded-br-lg"></div>
+
+            <p class="font-script text-3xl sm:text-4xl text-gold-300 mb-3">Dear Team,</p>
+            <p class="text-cream/90 text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-4">
+                After several rounds of discussions, successful compatibility testing, and mutual approvals...
+            </p>
+            <p class="text-cream/80 text-sm sm:text-base mb-2">We're excited to announce that</p>
+
+            <!-- Couple Names -->
+            <div class="my-5 sm:my-7 relative inline-block">
+                <h1 class="font-script text-6xl sm:text-7xl md:text-8xl gold-text gold-glow py-2 px-4">
+                    Sanjai &amp; Sneha
+                </h1>
+                <div class="flex items-center justify-center gap-3 text-gold-400/80 -mt-1">
+                    <span class="w-16 sm:w-24 h-px bg-gradient-to-r from-transparent to-gold-400"></span>
+                    <span class="text-xl">♡</span>
+                    <span class="w-16 sm:w-24 h-px bg-gradient-to-l from-transparent to-gold-400"></span>
+                </div>
+            </div>
+
+            <p class="text-cream/90 text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+                are officially moving from the <br class="hidden sm:inline">
+                <span class="font-semibold text-gold-300 underline decoration-gold-500/40 underline-offset-4">Dating Environment</span> 
+                to the 
+                <span class="font-semibold text-gold-300 underline decoration-gold-500/40 underline-offset-4">Pre-Wedding Environment!</span>
+            </p>
+        </section>
+
+        <!-- 4. LIVE COUNTDOWN TIMER -->
+        <section class="mb-10 fade-in-up text-center">
+            <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-gold-400/80 mb-4">
+                // Countdown to Release Date
+            </p>
+            <div class="grid grid-cols-4 gap-2 sm:gap-4 max-w-xl mx-auto">
+                <div class="glass-card rounded-2xl p-3 sm:p-5 border border-gold-400/40 box-gold-glow">
+                    <div id="cd-days" class="font-mono text-2xl sm:text-4xl font-bold gold-text">00</div>
+                    <div class="text-[10px] sm:text-xs uppercase tracking-widest text-cream/70 mt-1">Days</div>
+                </div>
+                <div class="glass-card rounded-2xl p-3 sm:p-5 border border-gold-400/40 box-gold-glow">
+                    <div id="cd-hours" class="font-mono text-2xl sm:text-4xl font-bold gold-text">00</div>
+                    <div class="text-[10px] sm:text-xs uppercase tracking-widest text-cream/70 mt-1">Hours</div>
+                </div>
+                <div class="glass-card rounded-2xl p-3 sm:p-5 border border-gold-400/40 box-gold-glow">
+                    <div id="cd-minutes" class="font-mono text-2xl sm:text-4xl font-bold gold-text">00</div>
+                    <div class="text-[10px] sm:text-xs uppercase tracking-widest text-cream/70 mt-1">Minutes</div>
+                </div>
+                <div class="glass-card rounded-2xl p-3 sm:p-5 border border-gold-400/40 box-gold-glow">
+                    <div id="cd-seconds" class="font-mono text-2xl sm:text-4xl font-bold gold-text">00</div>
+                    <div class="text-[10px] sm:text-xs uppercase tracking-widest text-cream/70 mt-1">Seconds</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. EVENT DETAILS GRID -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 mb-8 fade-in-up border border-gold-400/50">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-4 items-center divide-y md:divide-y-0 md:divide-x divide-gold-500/30">
+                
+                <!-- Date -->
+                <div class="flex flex-col items-center text-center pt-2 md:pt-0 px-3">
+                    <div class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-400/40 flex items-center justify-center text-gold-300 mb-3">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                    </div>
+                    <span class="text-xs uppercase tracking-widest text-gold-400/80 font-medium mb-1">Date</span>
+                    <p class="text-lg sm:text-xl font-bold text-cream mb-3">28 January 2027</p>
+                    <button onclick="downloadICS()" class="inline-flex items-center gap-1.5 text-xs font-medium px-4 py-2 rounded-full bg-gold-500/15 hover:bg-gold-500/30 text-gold-300 border border-gold-400/50 transition cursor-pointer">
+                        <span>📅</span> Add to Calendar
+                    </button>
+                </div>
+
+                <!-- Venue -->
+                <div class="flex flex-col items-center text-center pt-6 md:pt-0 px-3">
+                    <div class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-400/40 flex items-center justify-center text-gold-300 mb-3">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </div>
+                    <span class="text-xs uppercase tracking-widest text-gold-400/80 font-medium mb-1">Venue</span>
+                    <p class="text-lg sm:text-xl font-bold text-cream mb-1">GVN Mahal</p>
+                    <span class="text-xs text-cream/60">Engagement Ceremony</span>
+                </div>
+
+                <!-- Location -->
+                <div class="flex flex-col items-center text-center pt-6 md:pt-0 px-3">
+                    <div class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-400/40 flex items-center justify-center text-gold-300 mb-3">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+                            <line x1="8" y1="2" x2="8" y2="18"></line>
+                            <line x1="16" y1="6" x2="16" y2="22"></line>
+                        </svg>
+                    </div>
+                    <span class="text-xs uppercase tracking-widest text-gold-400/80 font-medium mb-1">Location</span>
+                    <p class="text-base sm:text-lg font-bold text-cream mb-3 leading-snug">Thirukazhukundram,<br>Chengalpattu</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=GVN+Mahal+Thirukazhukundram+Chengalpattu" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-medium px-4 py-2 rounded-full bg-gold-500/15 hover:bg-gold-500/30 text-gold-300 border border-gold-400/50 transition">
+                        <span>📍</span> Open in Google Maps
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 6. STATUS & KNOWN ISSUES SECTION -->
+        <section class="mb-10 fade-in-up space-y-5">
+            <!-- Split Status Bar -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-sm sm:text-base font-medium bg-navy-900/70 border border-gold-500/30 rounded-2xl py-3.5 px-6 backdrop-blur-md">
+                <div class="flex items-center gap-2">
+                    <span>✅</span>
+                    <span class="text-cream/80">Status:</span>
+                    <span class="text-emerald-400 font-semibold">Deployment Approved</span>
+                </div>
+                <span class="hidden sm:inline text-gold-500/50">|</span>
+                <div class="flex items-center gap-2">
+                    <span>❤️</span>
+                    <span class="text-cream/80">Project Duration:</span>
+                    <span class="text-gold-300 font-semibold">Lifetime</span>
+                </div>
+            </div>
+
+            <!-- Warning-style Known Issues Card -->
+            <div class="max-w-2xl mx-auto rounded-2xl border-2 border-dashed border-gold-400/60 bg-gold-500/10 p-4 sm:p-5 flex items-center gap-4 backdrop-blur-sm">
+                <div class="text-3xl sm:text-4xl flex-shrink-0">⚠️</div>
+                <div class="text-left">
+                    <h3 class="font-mono text-xs sm:text-sm font-bold uppercase tracking-wider text-gold-300 mb-0.5">Known Issues:</h3>
+                    <p class="text-cream/90 text-sm sm:text-base">
+                        Unlimited arguments, but lifetime support guaranteed! 😊
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. INTERACTIVE ACTION BUTTONS -->
+        <section class="text-center mb-12 fade-in-up">
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+                <!-- Primary RSVP Button -->
+                <button onclick="openRSVPModal()" class="w-full sm:w-auto px-8 py-4 rounded-full font-bold text-navy-950 bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 hover:from-gold-200 hover:to-gold-400 shadow-[0_0_25px_rgba(232,197,107,0.4)] hover:shadow-[0_0_35px_rgba(232,197,107,0.65)] transition-all duration-300 hover:scale-105 active:scale-95 flex items-center justify-center gap-2 cursor-pointer">
+                    <span>🎉</span> RSVP / Approve Release
+                </button>
+
+                <!-- Share on WhatsApp -->
+                <button onclick="shareWhatsApp()" class="w-full sm:w-auto px-6 py-4 rounded-full font-semibold text-cream bg-emerald-600/80 hover:bg-emerald-500 border border-emerald-400/40 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer">
+                    <span>💬</span> Share on WhatsApp
+                </button>
+
+                <!-- Copy Link -->
+                <button onclick="copyInviteLink()" class="w-full sm:w-auto px-6 py-4 rounded-full font-semibold text-gold-300 bg-navy-800/90 hover:bg-navy-700 border border-gold-400/50 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer">
+                    <span>🔗</span> Copy Link
+                </button>
+            </div>
+        </section>
+
+        <!-- 7. CLOSING & FOOTER BANNER -->
+        <footer class="text-center fade-in-up pb-8">
+            <p class="font-script text-2xl sm:text-3xl md:text-4xl text-gold-200 leading-relaxed max-w-2xl mx-auto mb-5">
+                Your presence is requested to witness this special release.<br>
+                Come join us, celebrate, and bless our new journey!
+            </p>
+            <div class="text-gold-400 text-xl mb-6">♡</div>
+
+            <!-- Golden Ribbon Banner -->
+            <div class="gold-ribbon py-3 px-6 max-w-xl mx-auto rounded-sm shadow-lg">
+                <p class="font-script text-2xl sm:text-3xl font-bold tracking-wide text-navy-950">
+                    No bugs, no rollback, only lifetime updates! ♥
+                </p>
+            </div>
+
+            <p class="font-mono text-[11px] text-cream/40 mt-8">
+                Made with ♥ for Sanjai &amp; Sneha &bull; 28.01.2027
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- ========================================== -->
+    <!-- RSVP MODAL POPUP                           -->
+    <!-- ========================================== -->
+    <div id="rsvp-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/80 backdrop-blur-sm">
+        <div class="glass-card rounded-3xl p-6 sm:p-8 max-w-md w-full border border-gold-400/60 box-gold-glow-strong relative transform transition-all scale-95 opacity-0" id="rsvp-modal-card">
+            <button onclick="closeRSVPModal()" class="absolute top-4 right-4 text-cream/60 hover:text-gold-300 transition text-2xl leading-none cursor-pointer" aria-label="Close">&times;</button>
+
+            <div class="text-center mb-5">
+                <div class="text-4xl mb-2">💍</div>
+                <h3 class="font-script text-4xl gold-text">Approve Release</h3>
+                <p class="text-cream/75 text-sm mt-1">Confirm your attendance for Sanjai &amp; Sneha's Engagement</p>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label for="guest-name" class="block text-xs font-mono uppercase tracking-wider text-gold-300 mb-1.5">Your Name / Team Name</label>
+                    <input type="text" id="guest-name" placeholder="e.g., Arjun & Family" class="w-full px-4 py-3 rounded-xl bg-navy-900/90 border border-gold-500/40 text-cream placeholder-cream/30 focus:outline-none focus:border-gold-300 transition">
+                </div>
+                <div>
+                    <label for="guest-wish" class="block text-xs font-mono uppercase tracking-wider text-gold-300 mb-1.5">Blessing / Commit Message (Optional)</label>
+                    <textarea id="guest-wish" rows="2" placeholder="Wishing you both a lifetime of happiness!" class="w-full px-4 py-3 rounded-xl bg-navy-900/90 border border-gold-500/40 text-cream placeholder-cream/30 focus:outline-none focus:border-gold-300 transition resize-none"></textarea>
+                </div>
+
+                <div class="flex flex-col gap-2.5 pt-2">
+                    <button onclick="confirmRSVP('whatsapp')" class="w-full py-3.5 rounded-xl font-bold text-navy-950 bg-gradient-to-r from-gold-300 to-gold-500 hover:from-gold-200 hover:to-gold-400 transition cursor-pointer flex items-center justify-center gap-2">
+                        <span>💬</span> Send RSVP via WhatsApp
+                    </button>
+                    <button onclick="confirmRSVP('local')" class="w-full py-3 rounded-xl font-medium text-gold-300 bg-navy-800/80 hover:bg-navy-700 border border-gold-400/40 transition cursor-pointer">
+                        ✅ Confirm Attendance Here
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (No alert()!) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[110] hidden px-5 py-3 rounded-full bg-navy-900 border border-gold-400 text-gold-300 text-sm font-medium shadow-2xl flex items-center gap-2 backdrop-blur-md">
+        <span id="toast-icon">✨</span>
+        <span id="toast-msg">Notification</span>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT LOGIC                           -->
+    <!-- ========================================== -->
+    <script>
+        // ------------------------------------------
+        // 1. Toast Notification Helper
+        // ------------------------------------------
+        let toastTimeout;
+        function showToast(message, icon = '✨') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = message;
+            document.getElementById('toast-icon').textContent = icon;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3200);
+        }
+
+        // ------------------------------------------
+        // 2. Interactive Opening Launch Sequence
+        // ------------------------------------------
+        function launchInvitation() {
+            const launchBtn = document.getElementById('launch-btn');
+            const loadingContainer = document.getElementById('loading-container');
+            const loadingBar = document.getElementById('loading-bar');
+            const loadingStatus = document.getElementById('loading-status');
+            const overlay = document.getElementById('welcome-overlay');
+            const mainContent = document.getElementById('main-content');
+
+            launchBtn.classList.add('hidden');
+            loadingContainer.classList.remove('hidden');
+            loadingContainer.classList.add('flex');
+
+            // Step 1
+            loadingStatus.textContent = 'Running compatibility tests...';
+            setTimeout(() => {
+                loadingBar.style.width = '45%';
+            }, 100);
+
+            // Step 2
+            setTimeout(() => {
+                loadingStatus.textContent = 'Verifying mutual approvals...';
+                loadingBar.style.width = '80%';
+            }, 700);
+
+            // Step 3
+            setTimeout(() => {
+                loadingStatus.innerHTML = '✓ Deployment Approved! 🎉';
+                loadingBar.style.width = '100%';
+            }, 1300);
+
+            // Reveal Invitation
+            setTimeout(() => {
+                overlay.style.opacity = '0';
+                overlay.style.transform = 'scale(1.04)';
+                mainContent.classList.remove('hidden');
+                
+                // Trigger celebratory confetti burst on reveal
+                triggerConfetti();
+
+                // Stagger fade-in sections
+                const sections = document.querySelectorAll('.fade-in-up');
+                sections.forEach((sec, index) => {
+                    setTimeout(() => {
+                        sec.classList.add('visible');
+                    }, 120 * (index + 1));
+                });
+
+                setTimeout(() => {
+                    overlay.style.display = 'none';
+                }, 700);
+            }, 1900);
+        }
+
+        // ------------------------------------------
+        // 3. Live Countdown Timer to 28 Jan 2027
+        // ------------------------------------------
+        const targetDate = new Date('January 28, 2027 09:00:00 GMT+0530').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance <= 0) {
+                document.getElementById('cd-days').textContent = '00';
+                document.getElementById('cd-hours').textContent = '00';
+                document.getElementById('cd-minutes').textContent = '00';
+                document.getElementById('cd-seconds').textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // ------------------------------------------
+        // 4. Add to Calendar (.ics download)
+        // ------------------------------------------
+        function downloadICS() {
+            const icsContent = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Sanjai & Sneha//Engagement Invitation//EN',
+                'BEGIN:VEVENT',
+                'UID:sanjai-sneha-engagement-2027@forever.app',
+                'DTSTAMP:20261224T000000Z',
+                'DTSTART:20270128T033000Z', // 9:00 AM IST
+                'DTEND:20270128T093000Z',   // 3:00 PM IST
+                'SUMMARY:Sanjai & Sneha - Engagement Ceremony 💍',
+                'DESCRIPTION:Launching Our Forever! Join us as Sanjai & Sneha move from the Dating Environment to the Pre-Wedding Environment. No bugs, no rollback, only lifetime updates!',
+                'LOCATION:GVN Mahal, Thirukazhukundram, Chengalpattu',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.setAttribute('download', 'Sanjai-and-Sneha-Engagement.ics');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('Calendar invite downloaded!', '📅');
+        }
+
+        // ------------------------------------------
+        // 5. RSVP Modal & Confetti
+        // ------------------------------------------
+        function openRSVPModal() {
+            triggerConfetti();
+            const modal = document.getElementById('rsvp-modal');
+            const card = document.getElementById('rsvp-modal-card');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                card.classList.remove('scale-95', 'opacity-0');
+                card.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeRSVPModal() {
+            const modal = document.getElementById('rsvp-modal');
+            const card = document.getElementById('rsvp-modal-card');
+            card.classList.remove('scale-100', 'opacity-100');
+            card.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 250);
+        }
+
+        function confirmRSVP(type) {
+            const nameInput = document.getElementById('guest-name').value.trim() || 'Guest';
+            const wishInput = document.getElementById('guest-wish').value.trim();
+
+            triggerConfetti();
+            closeRSVPModal();
+
+            if (type === 'whatsapp') {
+                const msg = `🎉 *Deployment Approved!* 💍\n\nHi Sanjai & Sneha, *${nameInput}* is excited to attend your Engagement on *28 January 2027* at *GVN Mahal, Thirukazhukundram*!${wishInput ? `\n\n💌 _"${wishInput}"_` : ''}`;
+                const waUrl = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+                window.open(waUrl, '_blank', 'noopener,noreferrer');
+                showToast('Opening WhatsApp RSVP...', '💬');
+            } else {
+                showToast(`Thank you, ${nameInput}! Your attendance is confirmed!`, '✅');
+            }
+        }
+
+        // ------------------------------------------
+        // 6. Share & Copy Link
+        // ------------------------------------------
+        function shareWhatsApp() {
+            const currentUrl = window.location.href;
+            const text = `🚀 *LAUNCHING OUR FOREVER!* 💍∞\n\nYou are warmly invited to the Engagement Ceremony of *Sanjai & Sneha*!\n\n📅 *Date:* 28 January 2027\n📍 *Venue:* GVN Mahal, Thirukazhukundram, Chengalpattu\n\nTap the link to view the interactive invitation:\n${currentUrl}`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function copyInviteLink() {
+            const url = window.location.href;
+            const tempInput = document.createElement('input');
+            tempInput.value = url;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Invitation link copied to clipboard!', '🔗');
+            } catch (err) {
+                showToast('Could not copy link. Please copy from address bar.', '⚠️');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // ------------------------------------------
+        // 7. Ambient Bokeh Fairy-Light Particles Canvas
+        // ------------------------------------------
+        const bokehCanvas = document.getElementById('bokeh-canvas');
+        const bCtx = bokehCanvas.getContext('2d');
+        let bokehParticles = [];
+
+        function resizeBokeh() {
+            bokehCanvas.width = window.innerWidth;
+            bokehCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeBokeh);
+        resizeBokeh();
+
+        function initBokeh() {
+            bokehParticles = [];
+            const count = Math.min(45, Math.floor(window.innerWidth / 25));
+            for (let i = 0; i < count; i++) {
+                bokehParticles.push({
+                    x: Math.random() * bokehCanvas.width,
+                    y: Math.random() * bokehCanvas.height,
+                    radius: Math.random() * 3.5 + 1,
+                    vx: (Math.random() - 0.5) * 0.35,
+                    vy: -Math.random() * 0.45 - 0.1,
+                    alpha: Math.random() * 0.55 + 0.15,
+                    alphaDir: Math.random() > 0.5 ? 0.004 : -0.004,
+                    color: Math.random() > 0.3 ? '245, 215, 142' : '252, 235, 182'
+                });
+            }
+        }
+
+        function animateBokeh() {
+            bCtx.clearRect(0, 0, bokehCanvas.width, bokehCanvas.height);
+            bokehParticles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.alpha += p.alphaDir;
+                if (p.alpha >= 0.7 || p.alpha <= 0.1) p.alphaDir *= -1;
+
+                if (p.y < -10) {
+                    p.y = bokehCanvas.height + 10;
+                    p.x = Math.random() * bokehCanvas.width;
+                }
+                if (p.x < -10) p.x = bokehCanvas.width + 10;
+                if (p.x > bokehCanvas.width + 10) p.x = -10;
+
+                bCtx.beginPath();
+                bCtx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                bCtx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
+                bCtx.shadowBlur = 14;
+                bCtx.shadowColor = `rgba(${p.color}, 0.8)`;
+                bCtx.fill();
+            });
+            requestAnimationFrame(animateBokeh);
+        }
+
+        // ------------------------------------------
+        // 8. Golden Confetti Burst Canvas
+        // ------------------------------------------
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const cCtx = confettiCanvas.getContext('2d');
+        let confettiPieces = [];
+        let confettiAnimId = null;
+
+        function resizeConfetti() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeConfetti);
+        resizeConfetti();
+
+        const goldPalette = ['#fcebb6', '#f5d78e', '#e8c56b', '#c9a043', '#ffffff', '#ffdf80'];
+
+        function triggerConfetti() {
+            const count = 130;
+            for (let i = 0; i < count; i++) {
+                confettiPieces.push({
+                    x: window.innerWidth / 2 + (Math.random() - 0.5) * 180,
+                    y: window.innerHeight * 0.45,
+                    w: Math.random() * 9 + 4,
+                    h: Math.random() * 6 + 3,
+                    color: goldPalette[Math.floor(Math.random() * goldPalette.length)],
+                    vx: (Math.random() - 0.5) * 14,
+                    vy: -Math.random() * 14 - 4,
+                    gravity: 0.32,
+                    rotation: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 12,
+                    opacity: 1
+                });
+            }
+            if (!confettiAnimId) animateConfetti();
+        }
+
+        function animateConfetti() {
+            cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            confettiPieces.forEach((p, idx) => {
+                p.vy += p.gravity;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.rotation += p.rotSpeed;
+                if (p.y > confettiCanvas.height - 60) p.opacity -= 0.03;
+
+                cCtx.save();
+                cCtx.translate(p.x, p.y);
+                cCtx.rotate((p.rotation * Math.PI) / 180);
+                cCtx.globalAlpha = Math.max(0, p.opacity);
+                cCtx.fillStyle = p.color;
+                cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                cCtx.restore();
+
+                if (p.opacity <= 0 || p.y > confettiCanvas.height + 20) {
+                    confettiPieces.splice(idx, 1);
+                }
+            });
+
+            if (confettiPieces.length > 0) {
+                confettiAnimId = requestAnimationFrame(animateConfetti);
+            } else {
+                confettiAnimId = null;
+                cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            }
+        }
+
+        // Start ambient animation on window load
+        window.onload = function () {
+            initBokeh();
+            animateBokeh();
+        };
+    </script>
+</body>
+</html>
